@@ -75,7 +75,7 @@ const routes: RouteRecordRaw[] = [
       {
         path: 'orders',
         name: 'AdminOrders',
-        component: () => import('@/views/admin/OrderManagementView.vue'),
+        component: () => import('@/views/admin/Order.vue'),
       },
     ],
   },
