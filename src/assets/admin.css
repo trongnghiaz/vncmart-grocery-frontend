@@ -1,0 +1,228 @@
+.admin-shell {
+  background-color: #f8f9fa;
+  color: #191c1d;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.admin-shell .material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  vertical-align: middle;
+  user-select: none;
+}
+
+.admin-shell .admin-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  width: 100%;
+  height: 4rem;
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #bbcabf;
+}
+
+.admin-shell .nav-link-active,
+.admin-shell .nav-link-active:hover {
+  background-color: #10b981;
+  color: #00422b;
+  font-weight: 700;
+}
+
+.admin-shell .nav-link {
+  color: #3c4a42;
+}
+
+.admin-shell .nav-link:hover {
+  background-color: #edeeef;
+  color: #191c1d;
+}
+
+.admin-shell .glass-card,
+.admin-shell .ambient-card {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgb(187 202 191 / 0.45);
+  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+.admin-shell .emerald-glow {
+  box-shadow: 0px 10px 30px rgba(16, 185, 129, 0.14);
+}
+
+.admin-shell .custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.admin-shell .custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.admin-shell .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #bbcabf;
+  border-radius: 10px;
+}
+
+/* Color tokens */
+.admin-shell .bg-background { background-color: #f8f9fa; }
+.admin-shell .bg-surface { background-color: #f8f9fa; }
+.admin-shell .bg-surface-dim { background-color: #d9dadb; }
+.admin-shell .bg-surface-container { background-color: #edeeef; }
+.admin-shell .bg-surface-container-low { background-color: #f3f4f5; }
+.admin-shell .bg-surface-container-low\/50 { background-color: rgb(243 244 245 / 0.5); }
+.admin-shell .bg-surface-container-low\/60 { background-color: rgb(243 244 245 / 0.6); }
+.admin-shell .bg-surface-container-low\/70 { background-color: rgb(243 244 245 / 0.7); }
+.admin-shell .bg-surface-container-lowest { background-color: #ffffff; }
+.admin-shell .bg-surface-container-high { background-color: #e7e8e9; }
+.admin-shell .bg-surface-container-highest { background-color: #e1e3e4; }
+.admin-shell .bg-primary { background-color: #006c49; }
+.admin-shell .bg-primary\/10 { background-color: rgb(0 108 73 / 0.1); }
+.admin-shell .bg-primary-container { background-color: #10b981; }
+.admin-shell .bg-primary-container\/10 { background-color: rgb(16 185 129 / 0.1); }
+.admin-shell .bg-primary-container\/20 { background-color: rgb(16 185 129 / 0.2); }
+.admin-shell .bg-primary-fixed\/40 { background-color: rgb(111 251 190 / 0.4); }
+.admin-shell .bg-primary-fixed\/50 { background-color: rgb(111 251 190 / 0.5); }
+.admin-shell .bg-secondary\/10 { background-color: rgb(133 83 0 / 0.1); }
+.admin-shell .bg-secondary-container\/20 { background-color: rgb(254 166 25 / 0.2); }
+.admin-shell .bg-secondary-fixed { background-color: #ffddb8; }
+.admin-shell .bg-tertiary\/10 { background-color: rgb(43 105 84 / 0.1); }
+.admin-shell .bg-tertiary-container { background-color: #71af97; }
+.admin-shell .bg-tertiary-container\/20 { background-color: rgb(113 175 151 / 0.2); }
+.admin-shell .bg-tertiary-fixed { background-color: #b0f0d6; }
+.admin-shell .bg-on-tertiary-fixed-variant { background-color: #0b513d; }
+.admin-shell .bg-error\/10 { background-color: rgb(186 26 26 / 0.1); }
+.admin-shell .bg-error-container { background-color: #ffdad6; }
+.admin-shell .bg-error-container\/20 { background-color: rgb(255 218 214 / 0.2); }
+.admin-shell .bg-outline { background-color: #6c7a71; }
+.admin-shell .bg-outline-variant { background-color: #bbcabf; }
+.admin-shell .bg-outline-variant\/60 { background-color: rgb(187 202 191 / 0.6); }
+
+.admin-shell .text-primary { color: #006c49; }
+.admin-shell .text-primary-container { color: #10b981; }
+.admin-shell .text-on-primary { color: #ffffff; }
+.admin-shell .text-on-primary-container { color: #00422b; }
+.admin-shell .text-on-primary-fixed-variant { color: #005236; }
+.admin-shell .text-secondary { color: #855300; }
+.admin-shell .text-secondary-container { color: #fea619; }
+.admin-shell .text-on-secondary-fixed-variant { color: #653e00; }
+.admin-shell .text-tertiary { color: #2b6954; }
+.admin-shell .text-on-tertiary-container { color: #004231; }
+.admin-shell .text-on-tertiary-fixed-variant { color: #0b513d; }
+.admin-shell .text-error { color: #ba1a1a; }
+.admin-shell .text-outline { color: #6c7a71; }
+.admin-shell .text-on-background { color: #191c1d; }
+.admin-shell .text-on-surface { color: #191c1d; }
+.admin-shell .text-on-surface-variant { color: #3c4a42; }
+
+.admin-shell .border-outline { border-color: #6c7a71; }
+.admin-shell .border-outline-variant { border-color: #bbcabf; }
+.admin-shell .border-outline-variant\/30 { border-color: rgb(187 202 191 / 0.3); }
+.admin-shell .border-outline-variant\/40 { border-color: rgb(187 202 191 / 0.4); }
+.admin-shell .border-outline-variant\/50 { border-color: rgb(187 202 191 / 0.5); }
+.admin-shell .border-outline-variant\/60 { border-color: rgb(187 202 191 / 0.6); }
+.admin-shell .border-outline-variant\/70 { border-color: rgb(187 202 191 / 0.7); }
+.admin-shell .border-primary-container { border-color: #10b981; }
+.admin-shell .border-primary-container\/30 { border-color: rgb(16 185 129 / 0.3); }
+.admin-shell .border-primary\/20 { border-color: rgb(0 108 73 / 0.2); }
+.admin-shell .border-secondary\/20 { border-color: rgb(133 83 0 / 0.2); }
+
+/* Typography */
+.admin-shell .font-headline-sm,
+.admin-shell .font-headline-md,
+.admin-shell .font-display-lg {
+  font-family: 'Lexend', sans-serif;
+}
+
+.admin-shell .text-display-lg {
+  font-size: 36px;
+  line-height: 44px;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+.admin-shell .text-headline-md {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+}
+
+.admin-shell .text-headline-sm {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+}
+
+.admin-shell .text-body-lg {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+}
+
+.admin-shell .text-body-md {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+}
+
+.admin-shell .text-label-md {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.01em;
+  font-weight: 600;
+}
+
+.admin-shell .text-label-sm {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+}
+
+/* Spacing helpers */
+.admin-shell .p-gutter { padding: 24px; }
+.admin-shell .px-gutter { padding-left: 24px; padding-right: 24px; }
+.admin-shell .py-lg { padding-top: 24px; padding-bottom: 24px; }
+.admin-shell .p-lg { padding: 24px; }
+.admin-shell .px-lg { padding-left: 24px; padding-right: 24px; }
+.admin-shell .py-md { padding-top: 16px; padding-bottom: 16px; }
+.admin-shell .p-md { padding: 16px; }
+.admin-shell .gap-gutter { gap: 24px; }
+.admin-shell .gap-sm { gap: 8px; }
+.admin-shell .mb-lg { margin-bottom: 24px; }
+.admin-shell .mt-lg { margin-top: 24px; }
+.admin-shell .max-w-container-max { max-width: 1280px; }
+
+/* Form controls */
+.admin-shell .admin-field-input,
+.admin-shell .admin-filter-input,
+.admin-shell .admin-filter-select,
+.admin-shell .admin-status-select {
+  appearance: none;
+  color: #191c1d;
+  outline: none;
+}
+
+.admin-shell .admin-filter-select,
+.admin-shell .admin-status-select {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+  background-position: right 0.5rem center;
+  background-repeat: no-repeat;
+  background-size: 1.4em 1.4em;
+  padding-right: 2.25rem;
+}
+
+.admin-shell .admin-field-input:focus,
+.admin-shell .admin-filter-input:focus,
+.admin-shell .admin-filter-select:focus,
+.admin-shell .admin-status-select:focus {
+  border-color: #006c49;
+  box-shadow: 0 0 0 3px rgb(0 108 73 / 0.12);
+}
+
+.admin-shell .peer:checked ~ .toggle-track {
+  background-color: #10b981;
+}
+
+.admin-shell .toggle-track::after {
+  background-color: #ffffff;
+}

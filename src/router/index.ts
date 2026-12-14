@@ -73,9 +73,29 @@ const routes: RouteRecordRaw[] = [
         component: () => import('@/views/admin/DashboardView.vue'),
       },
       {
+        path: 'products',
+        name: 'AdminProducts',
+        component: () => import('@/views/admin/Products.vue'),
+      },
+      {
+        path: 'categories',
+        name: 'AdminCategories',
+        component: () => import('@/views/admin/Category.vue'),
+      },
+      {
         path: 'orders',
         name: 'AdminOrders',
         component: () => import('@/views/admin/Order.vue'),
+      },
+      {
+        path: 'customers',
+        name: 'AdminCustomers',
+        component: () => import('@/views/admin/Customer.vue'),
+      },
+      {
+        path: 'staffs',
+        name: 'AdminStaffs',
+        component: () => import('@/views/admin/Staff.vue'),
       },
     ],
   },

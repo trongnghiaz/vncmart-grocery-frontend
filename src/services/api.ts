@@ -6,8 +6,11 @@ const DEFAULT_ERROR_MESSAGE = 'Lỗi hệ thống, vui lòng thử lại.';
 const NETWORK_ERROR_MESSAGE = 'Không thể kết nối đến máy chủ. Vui lòng kiểm tra lại mạng.';
 const AUTH_TOKEN_KEY = 'vnc_auth_token';
 
-function getErrorMessage(payload: unknown): string {
+function getErrorMessage(payload: unknown, status?: number): string {
   if (!payload || typeof payload !== 'object') {
+    if (status === 403) {
+      return 'Bạn không có quyền truy cập chức năng này.';
+    }
     return DEFAULT_ERROR_MESSAGE;
   }
 
@@ -16,7 +19,17 @@ function getErrorMessage(payload: unknown): string {
     message: string;
     detail: string;
     title: string;
+    errors: Record<string, string[]>;
   }>;
+
+  if (errorPayload.errors && typeof errorPayload.errors === 'object') {
+    const firstFieldErrors = Object.values(errorPayload.errors).find(
+      (messages) => Array.isArray(messages) && messages.length > 0
+    );
+    if (firstFieldErrors && firstFieldErrors[0]) {
+      return firstFieldErrors[0];
+    }
+  }
 
   return (
     errorPayload.errorMessage ||
@@ -28,8 +41,13 @@ function getErrorMessage(payload: unknown): string {
 }
 
 function redirectToLogin() {
-  const currentPath = `${window.location.pathname}${window.location.search}`;
-  const loginPath = window.location.pathname.startsWith('/admin') ? '/admin/login' : '/login';
+  const pathname = window.location.pathname;
+  if (pathname === '/login' || pathname === '/admin/login') {
+    return;
+  }
+
+  const currentPath = `${pathname}${window.location.search}`;
+  const loginPath = pathname.startsWith('/admin') ? '/admin/login' : '/login';
   const redirectParam = encodeURIComponent(currentPath);
 
   window.location.assign(`${loginPath}?redirect=${redirectParam}`);
@@ -70,7 +88,7 @@ apiClient.interceptors.response.use(
   (error: AxiosError) => {
     if (error.response) {
       const status = error.response.status;
-      const friendlyMessage = getErrorMessage(error.response.data);
+      const friendlyMessage = getErrorMessage(error.response.data, status);
 
       if (status === 401) {
         localStorage.removeItem(AUTH_TOKEN_KEY);
