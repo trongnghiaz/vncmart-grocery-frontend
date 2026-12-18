@@ -223,7 +223,7 @@ onMounted(() => {
 <template>
   <div class="p-gutter space-y-lg max-w-container-max mx-auto">
     <!-- PAGE HEADER -->
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-4">
       <div>
         <h2 class="font-display-lg text-display-lg text-on-surface">Dashboard Overview</h2>
         <p class="text-body-lg text-on-surface-variant mt-1">
@@ -262,7 +262,7 @@ onMounted(() => {
 
     <div
       v-if="errorMessage"
-      class="p-4 rounded-xl bg-error-container/20 border border-red-200 text-error flex items-center justify-between gap-4"
+      class="p-4 rounded-xl bg-error-container/20 border border-red-200 text-error flex items-center justify-between gap-4 mb-4"
     >
       <div class="flex items-center gap-2 text-body-md">
         <span class="material-symbols-outlined">error</span>
@@ -272,7 +272,7 @@ onMounted(() => {
     </div>
 
     <!-- PRIMARY SUMMARY METRICS -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter mb-4">
       <!-- Total Revenue -->
       <div class="glass-card p-lg rounded-2xl flex flex-col gap-sm">
         <div class="flex justify-between items-start">
@@ -353,7 +353,7 @@ onMounted(() => {
     </div>
 
     <!-- SECONDARY COUNTS FROM SUMMARY API -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-4">
       <div class="glass-card p-md rounded-xl flex items-center justify-between">
         <div>
           <p class="text-label-sm text-on-surface-variant uppercase">Đơn hàng hôm nay</p>
@@ -378,7 +378,7 @@ onMounted(() => {
     </div>
 
     <!-- CHARTS ROW -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter mb-4">
       <!-- Revenue Trend -->
       <div class="glass-card p-lg rounded-2xl space-y-md">
         <div class="flex justify-between items-center">
@@ -485,7 +485,7 @@ onMounted(() => {
     </div>
 
     <!-- RECENT ORDERS TABLE -->
-    <div class="glass-card rounded-2xl overflow-hidden">
+    <div class="glass-card rounded-2xl overflow-hidden mb-4">
       <div class="p-lg border-b border-outline-variant/60 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
         <div>
           <h4 class="font-headline-sm text-headline-sm text-on-surface">Đơn hàng gần đây</h4>

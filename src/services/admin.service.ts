@@ -189,9 +189,13 @@ export const adminCustomerService = {
 };
 
 export const adminStaffService = {
+  // async getAll(): Promise<AdminStaffDto[]> {
+  //   const response = await apiClient.get<ApiResponse<AdminStaffDto[]>>('/admin/staffs');
+  //   return unwrapData(response);
+  // },
   async getAll(): Promise<AdminStaffDto[]> {
-    const response = await apiClient.get<ApiResponse<AdminStaffDto[]>>('/admin/staffs');
-    return unwrapData(response);
+    const response = await apiClient.get<ApiResponse<PagedResult<AdminStaffDto>>>('/admin/staffs');
+    return unwrapData(response).items;
   },
 
   async getById(id: number): Promise<AdminStaffDto> {

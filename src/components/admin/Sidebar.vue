@@ -6,7 +6,8 @@ import { useAuthStore } from '@/stores/auth';
 defineOptions({
   name: 'AdminSidebar',
 });
-
+defineProps<{ open: boolean }>();
+defineEmits<{ toggle: [] }>();
 interface NavItem {
   name: string;
   label: string;
@@ -39,8 +40,8 @@ function handleLogout() {
 </script>
 
 <template>
-  <aside
-    class="h-screen w-64 fixed left-0 top-0 bg-surface-container-lowest border-r border-outline-variant flex flex-col p-4 gap-2 z-50"
+  <aside :class="open ? 'w-64' : 'w-20'"
+    class="h-screen fixed left-0 top-0 bg-surface-container-lowest border-r border-outline-variant flex flex-col p-4 gap-2 z-50"
   >
     <div class="mb-6 px-2 flex items-center gap-3">
       <div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center text-white shrink-0">
@@ -48,12 +49,19 @@ function handleLogout() {
       </div>
       <div class="min-w-0">
         <h1 class="font-headline-sm text-headline-sm font-bold text-primary leading-tight truncate">
-          FreshMarket Admin
+          VNC Admin
         </h1>
         <p class="text-[10px] font-label-sm text-on-surface-variant uppercase tracking-widest truncate">
-          Back-office Management
+          Management
         </p>
       </div>
+      <button
+        type="button" @click="$emit('toggle')" :aria-label="open ? 'Thu gọn sidebar' : 'Mở rộng sidebar'"
+      >
+        <span class="material-symbols-outlined">
+          {{ open ? 'menu_open' : 'menu' }}
+        </span>
+      </button>
     </div>
 
     <nav aria-label="Admin Navigation" class="flex-1 space-y-1 overflow-y-auto custom-scrollbar">
@@ -78,7 +86,7 @@ function handleLogout() {
       </RouterLink>
     </nav>
 
-    <div class="mt-auto border-t border-outline-variant pt-4 space-y-2">
+    <!-- <div class="mt-auto border-t border-outline-variant pt-4 space-y-2">
       <button
         type="button"
         class="w-full py-3 px-4 bg-primary text-on-primary rounded-xl font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-opacity cursor-pointer"
@@ -95,6 +103,6 @@ function handleLogout() {
         <span class="material-symbols-outlined text-[20px]">logout</span>
         <span class="font-label-md text-label-md">Đăng xuất</span>
       </button>
-    </div>
+    </div>-->
   </aside>
 </template>

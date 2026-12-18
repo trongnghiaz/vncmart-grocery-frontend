@@ -15,3 +15,8 @@ import CustomerFooter from './CustomerFooter.vue'
 const route = useRoute()
 const showHeader = computed(() => route.name !== 'Login')
 </script>
+<style scoped>
+  .page-shell {
+    background-color: ghostwhite;
+  }
+</style>

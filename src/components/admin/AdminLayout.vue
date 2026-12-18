@@ -9,7 +9,7 @@ import '@/assets/admin.css';
 defineOptions({
   name: 'AdminLayout',
 });
-
+const sidebarOpen = ref(true);
 const router = useRouter();
 const authStore = useAuthStore();
 const globalSearch = ref('');
@@ -27,9 +27,9 @@ function handleGlobalSearch() {
 
 <template>
   <div class="admin-shell flex min-h-screen">
-    <AdminSidebar />
+    <AdminSidebar :open="sidebarOpen" @toggle="sidebarOpen = !sidebarOpen"/>
 
-    <div class="flex-1 ml-64 min-h-screen flex flex-col bg-background">
+    <div class="flex-1 min-h-screen flex flex-col bg-background transition-all duration-200"  :class="sidebarOpen ? 'ml-64' : 'ml-20'">
       <header
         class="admin-header flex justify-between items-center h-16 px-gutter sticky top-0 bg-surface border-b border-outline-variant shadow-sm z-40"
       >

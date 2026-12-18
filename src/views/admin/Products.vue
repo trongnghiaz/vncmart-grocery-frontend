@@ -180,7 +180,7 @@ async function handleSubmit() {
     return;
   }
 
-  const parsedOriginal = originalPrice.value.trim() === '' ? null : Number(originalPrice.value);
+  const parsedOriginal = originalPrice.value === '' ? null : Number(originalPrice.value);
   if (parsedOriginal !== null && (Number.isNaN(parsedOriginal) || parsedOriginal < 0)) {
     formError.value = 'Giá gốc phải là số >= 0.';
     return;
