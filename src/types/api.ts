@@ -95,6 +95,7 @@ export interface AuthResultDto {
   fullName: string
   role: string
   isStaff: boolean
+  avatarUrl?: Nullable<string>
   token: string
 }
 
@@ -121,6 +122,8 @@ export interface ProductDto {
   stockQuantity: number
   ratingAverage: number
   isAvailable: boolean
+  isVisible?: boolean
+  categoryId?: number
   categoryName: string
 }
 
@@ -128,7 +131,17 @@ export interface ProductDetailDto extends ProductDto {
   description?: Nullable<string>
 }
 
-export type GetProductsRequest = SearchPagingRequest
+export interface HomeCategoryProductsDto {
+  categoryId: number
+  categoryName?: Nullable<string>
+  productCount: number
+  products: ProductDto[]
+}
+
+export interface GetProductsRequest extends SearchPagingRequest {
+  categoryId?: number
+  isVisible?: boolean
+}
 
 export interface CreateProductRequest {
   productCode: string
@@ -344,4 +357,36 @@ export interface DashboardRecentOrdersRequest {
 
 export interface DashboardSummaryRequest {
   lowStockThreshold?: number
+}
+
+export type SupportPriority = 'Low' | 'Normal' | 'High' | 'Urgent'
+
+export interface CreateSupportTicketRequest {
+  senderName: string
+  senderEmail?: Nullable<string>
+  senderPhone?: Nullable<string>
+  subject: string
+  message: string
+  category?: string
+  priority?: SupportPriority
+}
+
+export interface SupportTicketDetailDto {
+  ticketId: number
+  ticketCode: string
+  customerId?: Nullable<number>
+  staffId?: Nullable<number>
+  staffName?: Nullable<string>
+  senderName: string
+  senderEmail?: Nullable<string>
+  senderPhone?: Nullable<string>
+  subject: string
+  category: string
+  priority: string
+  status: string
+  createdAt: IsoDateString
+  updatedAt?: Nullable<IsoDateString>
+  resolvedAt?: Nullable<IsoDateString>
+  message: string
+  adminReply?: Nullable<string>
 }

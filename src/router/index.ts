@@ -45,6 +45,11 @@ const routes: RouteRecordRaw[] = [
         meta: { requiresAuth: true },
       },
       {
+        path: 'support',
+        name: 'Support',
+        component: () => import('@/views/customer/SupportView.vue'),
+      },
+      {
         path: ':pathMatch(.*)*',
         name: 'NotFound',
         component: () => import('@/views/customer/NotFoundView.vue'),

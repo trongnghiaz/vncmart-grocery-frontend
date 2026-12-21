@@ -13,19 +13,19 @@
       <div class="relative z-10 max-w-2xl px-6 py-12 sm:px-12">
         <span
           class="mb-6 inline-block rounded-full bg-[#6ffbbe] px-4 py-1.5 text-xs font-semibold text-[#002113]"
-          >Market Fresh Daily</span
+          >Thực phẩm tươi mỗi ngày</span
         >
         <h1 class="mb-6 text-3xl font-bold leading-tight text-white sm:text-4xl">
-          Fresh Groceries Delivered To Your Doorstep.
+          Thực phẩm tươi ngon giao tận cửa nhà bạn.
         </h1>
         <p class="mb-8 max-w-md text-base text-[#6ffbbe]/90 sm:text-lg">
-          Quality hand-picked produce from local farms, delivered within 2 hours of your order.
+          Sản phẩm được tuyển chọn kỹ lưỡng mỗi ngày từ nhà cung cấp uy tín, giao nhanh tiện lợi.
         </p>
         <RouterLink
           :to="{ name: 'Products' }"
           class="inline-block rounded-xl bg-white px-8 py-4 font-bold text-[#006c49] shadow-lg transition-all hover:shadow-[#006c49]/20 active:scale-95"
         >
-          Shop Now
+          Mua sắm ngay
         </RouterLink>
       </div>
       <div class="float-element absolute right-12 top-1/2 hidden -translate-y-1/2 xl:block">
@@ -34,50 +34,126 @@
             <span class="material-symbols-outlined text-4xl text-[#006c49]">rocket_launch</span>
           </div>
           <div>
-            <div class="font-semibold text-gray-800">Flash Delivery</div>
-            <div class="text-sm text-gray-500">Under 30 Mins</div>
+            <div class="font-semibold text-gray-800">Giao nhanh</div>
+            <div class="text-sm text-gray-500">Tươi ngon tận nơi</div>
           </div>
         </div>
       </div>
     </section>
 
-    <section
-      v-for="category in catalog.categories"
-      :key="category.id"
-      class="product-section"
-      :aria-labelledby="`category-${category.slug}`"
-    >
-      <div class="mb-5 flex items-end justify-between gap-4">
-        <div>
-          <h2 :id="`category-${category.slug}`" class="text-2xl font-bold text-[#006c49]">
-            {{ category.name }}
-          </h2>
-          <p class="mt-1 text-sm text-gray-500">Fresh picks from {{ category.name.toLowerCase() }}.</p>
+    <div v-if="isLoading" class="space-y-8 px-4 sm:px-8">
+      <div v-for="n in 2" :key="n" class="space-y-4">
+        <div class="h-8 w-56 animate-pulse rounded-lg bg-emerald-100" />
+        <div class="flex gap-6 overflow-hidden">
+          <div
+            v-for="i in 4"
+            :key="i"
+            class="h-80 w-[min(76vw,280px)] shrink-0 animate-pulse rounded-3xl bg-white shadow-sm"
+          />
         </div>
-        <RouterLink
-          :to="{ name: 'Products', query: { category: category.slug } }"
-          class="flex shrink-0 items-center gap-1 font-semibold text-[#006c49] hover:underline"
-        >
-          View all
-          <span class="material-symbols-outlined text-xl">arrow_forward</span>
-        </RouterLink>
       </div>
+    </div>
 
-      <div class="product-row hide-scrollbar" tabindex="0" :aria-label="`${category.name} products`">
-        <ProductCard
-          v-for="product in category.products.slice(0, 6)"
-          :key="product.id"
-          :product="product"
-          layout="carousel"
-        />
-      </div>
-    </section>
+    <div
+      v-else-if="errorMessage"
+      class="mx-4 rounded-2xl border border-red-100 bg-red-50 p-8 text-center sm:mx-8"
+    >
+      <p class="font-semibold text-red-700">{{ errorMessage }}</p>
+      <button
+        type="button"
+        class="mt-4 rounded-xl bg-[#006c49] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#00563a]"
+        @click="loadHomeCatalog"
+      >
+        Thử lại
+      </button>
+    </div>
+
+    <div
+      v-else-if="visibleSections.length === 0"
+      class="mx-4 rounded-2xl bg-white p-10 text-center text-gray-500 sm:mx-8"
+    >
+      Chưa có sản phẩm nào để hiển thị.
+    </div>
+
+    <template v-else>
+      <section
+        v-for="category in visibleSections"
+        :key="category.categoryId"
+        class="product-section"
+        :aria-labelledby="`category-${category.categoryId}`"
+      >
+        <div class="mb-5 flex items-end justify-between gap-4">
+          <div>
+            <h2 :id="`category-${category.categoryId}`" class="text-2xl font-bold text-[#006c49]">
+              {{ category.categoryName || 'Danh mục sản phẩm' }}
+            </h2>
+            <p class="mt-1 text-sm text-gray-500">
+              {{ category.productCount }} sản phẩm đang có sẵn
+            </p>
+          </div>
+          <RouterLink
+            :to="{ name: 'Products', query: { categoryId: String(category.categoryId) } }"
+            class="flex shrink-0 items-center gap-1 font-semibold text-[#006c49] hover:underline"
+          >
+            Xem tất cả
+            <span class="material-symbols-outlined text-xl">arrow_forward</span>
+          </RouterLink>
+        </div>
+
+        <div
+          class="product-row hide-scrollbar"
+          tabindex="0"
+          :aria-label="`Sản phẩm thuộc ${category.categoryName || 'danh mục'}`"
+        >
+          <ProductCard
+            v-for="product in category.products"
+            :key="product.productId"
+            :product="product"
+            :category-name="category.categoryName || ''"
+            :enforce-stock="false"
+            layout="carousel"
+          />
+        </div>
+      </section>
+    </template>
   </div>
 </template>
 
 <script setup lang="ts">
-import catalog from '@/data/home-products.json'
-import ProductCard from '@/components/customer/ProductCard.vue'
+import { computed, onMounted, ref } from 'vue';
+import ProductCard from '@/components/customer/ProductCard.vue';
+import { homeService } from '@/services/customer.service';
+import type { HomeCategoryProductsDto } from '@/types/api';
+import { extractErrorMessage } from '@/utils/adminFormat';
+
+const sections = ref<HomeCategoryProductsDto[]>([]);
+const isLoading = ref(false);
+const errorMessage = ref<string | null>(null);
+
+// Defensive filter because backend HomeService does not filter p.IsVisible yet.
+const visibleSections = computed(() =>
+  sections.value
+    .map((category) => ({
+      ...category,
+      products: category.products.filter((product) => product.isVisible !== false).slice(0, 6),
+    }))
+    .filter((category) => category.products.length > 0),
+);
+
+async function loadHomeCatalog() {
+  isLoading.value = true;
+  errorMessage.value = null;
+
+  try {
+    sections.value = await homeService.getCategoryProducts();
+  } catch (err) {
+    errorMessage.value = extractErrorMessage(err, 'Không thể tải danh sách sản phẩm trang chủ.');
+  } finally {
+    isLoading.value = false;
+  }
+}
+
+onMounted(loadHomeCatalog);
 </script>
 
 <style scoped>

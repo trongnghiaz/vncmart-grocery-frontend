@@ -135,6 +135,13 @@
           <p class="pt-1 text-xs leading-5 text-emerald-100/60">
             Chúng tôi luôn sẵn sàng hỗ trợ bạn mỗi ngày.
           </p>
+
+          <RouterLink
+            :to="{ name: 'Support' }"
+            class="inline-flex items-center gap-2 rounded-lg bg-[#6ffbbe] px-4 py-2 text-xs font-bold text-[#073b2c] transition hover:bg-white"
+          >
+            Gửi yêu cầu hỗ trợ
+          </RouterLink>
         </div>
       </section>
     </div>
