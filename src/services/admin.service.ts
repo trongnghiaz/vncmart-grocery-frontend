@@ -1,4 +1,4 @@
-import apiClient from './api';
+import apiClient, { ApiError } from './api';
 import type {
   AdminCustomerDetailDto,
   AdminCustomerDto,
@@ -14,6 +14,7 @@ import type {
   DashboardSummaryDto,
   DashboardSummaryRequest,
   DashboardTopProductsRequest,
+  ExcelImportResultDto,
   GetAdminCustomersRequest,
   GetAdminOrdersRequest,
   GetProductsRequest,
@@ -120,6 +121,39 @@ export const adminProductService = {
   async remove(id: number): Promise<boolean> {
     const response = await apiClient.delete<ApiResponse<boolean>>(`/admin/products/${id}`);
     return unwrapData(response);
+  },
+
+  async downloadImportTemplate(): Promise<Blob> {
+    const response = await apiClient.get<Blob>('/admin/products/import-template', {
+      responseType: 'blob',
+    });
+    return response.data;
+  },
+
+  async importExcel(file: File, allOrNothing = true): Promise<ExcelImportResultDto> {
+    const formData = new FormData();
+    formData.append('file', file);
+
+    try {
+      const response = await apiClient.post<ApiResponse<ExcelImportResultDto>>(
+        '/admin/products/import',
+        formData,
+        {
+          params: { allOrNothing },
+          headers: { 'Content-Type': 'multipart/form-data' },
+          timeout: 60000,
+        }
+      );
+      return unwrapData(response);
+    } catch (error) {
+      if (error instanceof ApiError && error.responseData && typeof error.responseData === 'object') {
+        const apiPayload = error.responseData as Partial<ApiResponse<ExcelImportResultDto>>;
+        if (apiPayload.data && typeof apiPayload.data === 'object' && 'totalRows' in apiPayload.data) {
+          return apiPayload.data;
+        }
+      }
+      throw error;
+    }
   },
 };
 

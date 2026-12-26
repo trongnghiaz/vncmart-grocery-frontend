@@ -2,7 +2,14 @@
 import { computed, onMounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { adminCategoryService, adminProductService } from '@/services/admin.service';
-import type { CategoryDto, CreateProductRequest, ProductDto, UpdateProductRequest } from '@/types/api';
+import ProductImportModal from '@/components/admin/ProductImportModal.vue';
+import type {
+  CategoryDto,
+  CreateProductRequest,
+  ExcelImportResultDto,
+  ProductDto,
+  UpdateProductRequest,
+} from '@/types/api';
 import { extractErrorMessage, formatCurrency, slugify } from '@/utils/adminFormat';
 
 defineOptions({
@@ -27,6 +34,7 @@ const successMessage = ref<string | null>(null);
 
 // Modal state
 const isModalOpen = ref(false);
+const isImportModalOpen = ref(false);
 const isDetailLoading = ref(false);
 const editProductId = ref<number | null>(null);
 const formError = ref<string | null>(null);
@@ -155,6 +163,20 @@ function closeModal() {
   }
 }
 
+function openImportModal() {
+  isImportModalOpen.value = true;
+}
+
+function closeImportModal() {
+  isImportModalOpen.value = false;
+}
+
+async function handleProductsImported(result: ExcelImportResultDto) {
+  errorMessage.value = null;
+  successMessage.value = result.message;
+  await fetchProducts();
+}
+
 function handleNameInput() {
   if (editProductId.value === null) {
     slug.value = slugify(productName.value);
@@ -274,13 +296,20 @@ onMounted(async () => {
           Tổng <span class="font-bold text-on-surface">{{ totalCount }}</span> sản phẩm trong hệ thống.
         </p>
       </div>
-      <div class="flex gap-3">
+      <div class="flex flex-wrap gap-3">
         <button
           type="button"
           class="px-4 py-2 bg-white border border-outline-variant text-on-surface rounded-lg font-label-md flex items-center gap-2 hover:bg-surface-container cursor-pointer"
           @click="fetchProducts"
         >
           <span class="material-symbols-outlined text-[18px]">refresh</span> Làm mới
+        </button>
+        <button
+          type="button"
+          class="px-4 py-2 bg-white border border-primary/20 text-primary rounded-lg font-label-md flex items-center gap-2 hover:bg-primary/10 cursor-pointer"
+          @click="openImportModal"
+        >
+          <span class="material-symbols-outlined text-[18px]">upload_file</span> Import Excel
         </button>
         <button
           type="button"
@@ -637,5 +666,11 @@ onMounted(async () => {
         </form>
       </div>
     </div>
+    <!-- Import Excel Modal -->
+    <ProductImportModal
+      :open="isImportModalOpen"
+      @close="closeImportModal"
+      @imported="handleProductsImported"
+    />
   </div>
 </template>

@@ -159,6 +159,26 @@ export interface UpdateProductRequest extends CreateProductRequest {
   isVisible: boolean
 }
 
+export interface ExcelImportErrorDto {
+  rowNumber: number
+  columnName: string
+  message: string
+  rawValue?: Nullable<string>
+}
+
+export interface ExcelImportResultDto {
+  isSuccess: boolean
+  message: string
+  totalRows: number
+  insertedCount: number
+  updatedCount: number
+  skippedCount: number
+  failedCount: number
+  successCount: number
+  durationMs: number
+  errors: ExcelImportErrorDto[]
+}
+
 export interface CategoryDto {
   categoryId: number
   categoryName: string
